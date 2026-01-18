@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Islamic Daily Calender</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="hero">
+    <div class="hadith-container">
+      <div class="wrapper">
+        <h2 id="hadith-heading">Hadith of the Day</h2>
+        <p id="hadith-display">loading...</p>
+        <p id="hadith-no">loading...</p>
+        <p id="book-name">loading...</p>
+        <button id="get-hadith" onclick="getHadith()">
+          <!--Tab to edit-->
+          New Hadith
+        </button>
+      </div>
+    </div>
+    <div class="clock-container">
+       <div class="clock">
+         <span id="hrs">00</span>
+         <span>:</span>
+         <span id="min">00</span>
+         <span>:</span>
+         <span id="sec">00</span>  
+         <span id="am-pm"></span>
+         </div>
+    </div>
+    <div class="english-calender-container">
+        <div class="left">
+           <p id="date"></p>
+           <p id="day"></p>
+        </div>
+        <div class="right">
+           <p id="month"></p>
+           <p id="year"></p>
+        </div>
+    </div>
+  </div>
+</body>
+<script src="script.js">script.js</script>
+</html>

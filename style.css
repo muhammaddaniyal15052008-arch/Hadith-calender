@@ -1,0 +1,121 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f172a; /* Dark slate background */
+  color: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.hero {
+  width: 90%;
+  max-width: 500px;
+  background: linear-gradient(135deg, #1e293b, #334155);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+/* Hadith Section */
+.hadith-container {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  border-left: 5px solid #10b981; /* Emerald accent */
+}
+
+#hadith-heading {
+  color: #10b981;
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+#hadith-display {
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+#hadith-no, #book-name {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+#get-hadith {
+  margin-top: 15px;
+  padding: 8px 20px;
+  background-color: #10b981;
+  border: none;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#get-hadith:hover {
+  background-color: #059669;
+}
+
+/* Clock Section - Single Line */
+.clock-container {
+  margin-bottom: 25px;
+}
+
+.clock {
+  font-size: 3rem;
+  font-weight: bold;
+  display: flex; /* Ensures items stay in one line */
+  justify-content: center;
+  align-items: baseline;
+  gap: 5px;
+}
+
+#am-pm {
+  font-size: 1.2rem;
+  margin-left: 10px;
+  color: #10b981;
+  text-transform: uppercase;
+}
+
+/* English Calendar Section */
+.english-calender-container {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: #10b981;
+  padding: 15px;
+  border-radius: 12px;
+  color: #fff;
+}
+
+.left #date {
+  font-size: 2.5rem;
+  font-weight: 800;
+}
+
+.left #day {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.right {
+  text-align: left;
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+  padding-left: 20px;
+}
+
+.right p {
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
