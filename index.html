@@ -13,10 +13,12 @@
     <div class="hadith-container">
       <div class="wrapper">
         <h2 id="hadith-heading">Hadith of the Day</h2>
-        <p id="hadith-display">loading...</p>
-        <p id="hadith-no">loading...</p>
-        <p id="book-name">loading...</p>
-        <button id="get-hadith" onclick="getHadith()">
+        <p id="hadith-display">Enter a key to load a Hadith.</p>
+        <p id="hadith-no"></p>
+        <p id="book-name"></p>
+        <label for="hadith-key">Hadith API key (local use)</label>
+        <input type="password" id="hadith-key" autocomplete="off" placeholder="Enter your own key">
+        <button id="get-hadith">
           <!--Tab to edit-->
           New Hadith
         </button>
