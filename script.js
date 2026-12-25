@@ -26,18 +26,64 @@ async function getHadith() {
   finally { button.disabled = false; }
 }
 button.addEventListener('click', getHadith);
-const pad = value => String(value).padStart(2, '0');
-function updateClockAndCalendar() {
- const now = new Date();
- const hours = now.getHours();
- document.getElementById('hrs').textContent = pad(hours % 12 || 12);
- document.getElementById('min').textContent = pad(now.getMinutes());
- document.getElementById('sec').textContent = pad(now.getSeconds());
- document.getElementById('am-pm').textContent = hours < 12 ? 'AM' : 'PM';
- document.getElementById('date').textContent = pad(now.getDate());
- document.getElementById('day').textContent = now.toLocaleDateString('en', { weekday: 'long' });
- document.getElementById('month').textContent = now.toLocaleDateString('en', { month: 'long' });
- document.getElementById('year').textContent = now.getFullYear();
+
+const backgrounds = [
+  { path: 'images/badshahi.webp', name: 'Badshahi Mosque, Lahore', source: 'https://commons.wikimedia.org/wiki/File:Badshahi_Mosque_2024.jpg' },
+  { path: 'images/madinah.webp', name: 'Al-Masjid an-Nabawi, Madinah', source: 'https://commons.wikimedia.org/wiki/File:Wide_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg' },
+  { path: 'images/istanbul.webp', name: 'Blue Mosque, Istanbul', source: 'https://commons.wikimedia.org/wiki/File:The_blue_mosque....._(18205090758).jpg' },
+  { path: 'images/brunei.webp', name: 'Omar Ali Saifuddien Mosque, Brunei', source: 'https://commons.wikimedia.org/wiki/File:Sultan_Omar_Ali_Saifuddien_Mosque_at_night;_2009.jpg' }
+];
+const reflections = [
+  'Let gratitude shape the way you begin this day.',
+  'Make room for kindness, even in the smallest of your actions.',
+  'Take a quiet moment to remember Allah before you rush into the day.',
+  'Meet difficulties with patience, prayer and a hopeful heart.',
+  'Let your words bring ease, not hardship, to those around you.',
+  'Find beauty in humility and sincerity in the things you do.',
+  'Pause to appreciate the blessings you often overlook.',
+  'Choose forgiveness where you can, and ask Allah for guidance.',
+  'Make your intentions sincere and your actions compassionate.',
+  'Carry peace into every conversation you enter today.'
+];
+// Exclude the last choice when possible to avoid repeat backgrounds on refresh.
+function chooseDifferent(items, storageKey) {
+  let last = -1;
+  try { const stored = localStorage.getItem(storageKey); if (stored !== null) last = Number(stored); } catch { /* Storage can be unavailable. */ }
+  const options = items.map((_, i) => i).filter(i => i !== last);
+  const index = options.length ? options[Math.floor(Math.random() * options.length)] : 0;
+  try { localStorage.setItem(storageKey, String(index)); } catch { /* Random selection still works. */ }
+  return items[index];
 }
-updateClockAndCalendar();
-setInterval(updateClockAndCalendar, 1000);
+function showReflection() {
+  document.getElementById('reflection').textContent = chooseDifferent(reflections, 'hadith-reflection');
+}
+function updateCalendar(now = new Date()) {
+  document.getElementById('date').textContent = String(now.getDate()).padStart(2,'0');
+  document.getElementById('day').textContent = now.toLocaleDateString('en', { weekday:'long' });
+  document.getElementById('month').textContent = now.toLocaleDateString('en', { month:'long' });
+  document.getElementById('year').textContent = now.getFullYear();
+  const hijri = document.getElementById('hijri-date');
+  const note = document.getElementById('hijri-note');
+  try {
+    const formatter = new Intl.DateTimeFormat('en-u-ca-islamic-civil', { day:'numeric', month:'long', year:'numeric' });
+    if (formatter.resolvedOptions().calendar !== 'islamic-civil') throw new Error('Islamic calendar unavailable');
+    hijri.textContent = formatter.format(now);
+    note.textContent = 'Calculated estimate · local moon-sighting may differ.';
+  } catch {
+    hijri.textContent = 'Hijri date unavailable';
+    note.textContent = 'Your browser does not support Hijri calculation. Check your local Islamic calendar.';
+  }
+}
+function startCalendar() {
+  const background = chooseDifferent(backgrounds, 'hadith-background');
+  document.body.style.setProperty('--scene', 'url("' + background.path + '")');
+  const imageSource = document.getElementById('image-source');
+  imageSource.href = background.source;
+  imageSource.textContent = 'Background: ' + background.name;
+  showReflection();
+  document.getElementById('new-reflection').addEventListener('click', showReflection);
+  updateCalendar();
+  setInterval(updateCalendar, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCalendar(); });
+}
+startCalendar();

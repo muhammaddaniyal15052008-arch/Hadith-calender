@@ -1,121 +1,48 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-}
-
-body {
-  background-color: #0f172a; /* Dark slate background */
-  color: #f8fafc;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
-
-.hero {
-  width: 90%;
-  max-width: 500px;
-  background: linear-gradient(135deg, #1e293b, #334155);
-  padding: 30px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-  text-align: center;
-}
-
-/* Hadith Section */
-.hadith-container {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 20px;
-  border-radius: 15px;
-  margin-bottom: 25px;
-  border-left: 5px solid #10b981; /* Emerald accent */
-}
-
-#hadith-heading {
-  color: #10b981;
-  font-size: 1.2rem;
-  margin-bottom: 10px;
-}
-
-#hadith-display {
-  font-style: italic;
-  font-size: 1rem;
-  line-height: 1.5;
-  margin-bottom: 15px;
-}
-
-#hadith-no, #book-name {
-  font-size: 0.8rem;
-  color: #94a3b8;
-}
-
-#get-hadith {
-  margin-top: 15px;
-  padding: 8px 20px;
-  background-color: #10b981;
-  border: none;
-  color: white;
-  border-radius: 5px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-#get-hadith:hover {
-  background-color: #059669;
-}
-
-/* Clock Section - Single Line */
-.clock-container {
-  margin-bottom: 25px;
-}
-
-.clock {
-  font-size: 3rem;
-  font-weight: bold;
-  display: flex; /* Ensures items stay in one line */
-  justify-content: center;
-  align-items: baseline;
-  gap: 5px;
-}
-
-#am-pm {
-  font-size: 1.2rem;
-  margin-left: 10px;
-  color: #10b981;
-  text-transform: uppercase;
-}
-
-/* English Calendar Section */
-.english-calender-container {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  background: #10b981;
-  padding: 15px;
-  border-radius: 12px;
-  color: #fff;
-}
-
-.left #date {
-  font-size: 2.5rem;
-  font-weight: 800;
-}
-
-.left #day {
-  font-size: 1rem;
-  opacity: 0.9;
-}
-
-.right {
-  text-align: left;
-  border-left: 1px solid rgba(255, 255, 255, 0.3);
-  padding-left: 20px;
-}
-
-.right p {
-  font-size: 1.2rem;
-  font-weight: 500;
-  text-transform: uppercase;
-}
+:root {color-scheme:dark;--cream:#f9f3df;--gold:#dfc18a;--muted:#d1ddcf;--green:#153b32;--glass:rgba(10,31,27,.86);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{isolation:isolate;min-height:100vh;color:var(--cream);background:#102b26}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background-image:var(--scene,url("images/badshahi.webp"));background-size:cover;background-position:center}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(5,22,20,.9) 0%,rgba(5,22,20,.66) 64%,rgba(5,22,20,.44)),linear-gradient(0deg,rgba(5,22,20,.9),transparent 65%)}
+.layout{width:min(100% - 48px,1120px);margin:auto;padding:28px 0 36px}
+.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:18px;border-bottom:1px solid rgba(223,193,138,.34)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--gold);letter-spacing:.13em;font-weight:700;font-size:13px}
+.brand svg{width:35px;height:35px}
+.brand small{display:block;font-size:10px;letter-spacing:.28em;color:var(--muted);margin-top:3px}
+.welcome{color:var(--gold);font-size:1.65rem;font-family:Georgia,serif}
+.intro{padding:42px 0 27px;max-width:780px}
+.eyebrow,.label{color:var(--gold);font-size:.71rem;text-transform:uppercase;letter-spacing:.17em;font-weight:750}
+h1{font-family:Georgia,Cambria,serif;font-weight:400;font-size:clamp(3rem,9vw,6.3rem);letter-spacing:-.055em;line-height:.97;margin:14px 0 20px}
+h1 em{font-weight:400;color:var(--gold)}
+.subtitle{color:var(--muted);font-size:1rem;line-height:1.5}
+.glass{background:var(--glass);border:1px solid rgba(223,193,138,.25);border-radius:19px;box-shadow:0 8px 32px rgba(0,0,0,.2);backdrop-filter:blur(14px)}
+.date-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:16px}
+.date-card{padding:20px 22px}
+.card-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.date-tag{font-size:.7rem;color:var(--gold);border:1px solid rgba(223,193,138,.25);border-radius:20px;padding:5px 9px;background:rgba(223,193,138,.07)}
+.hijri-card{background:linear-gradient(140deg,rgba(19,67,50,.95),rgba(12,32,28,.9));border-color:rgba(223,193,138,.6)}
+.hijri-date{font-family:Georgia,serif;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.27;margin:15px 0 8px}
+.date-note{font-size:.77rem;color:var(--muted);line-height:1.55;margin-top:8px}
+.gregorian-date{display:flex;align-items:center;gap:18px;margin-top:8px;line-height:1.4}
+#date{color:var(--gold);font-family:Georgia,serif;font-size:3.7rem;line-height:1.15}
+.gregorian-date strong{font-size:1.21rem;font-weight:600}
+#day{color:var(--muted);font-size:.9rem}
+.reflection-card,.hadith-container{margin-top:16px;padding:22px}
+.reflection-card blockquote{font-family:Georgia,serif;font-size:clamp(1.3rem,2.7vw,1.85rem);line-height:1.42;max-width:780px;margin:12px 0 16px;color:var(--cream)}
+.reflection-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reflection-footer small,footer{font-size:.73rem;color:var(--muted)}
+button,input{font:inherit}
+button{cursor:pointer}
+.text-button{background:transparent;border:0;color:var(--gold);font-size:.8rem;font-weight:600;padding:7px 0}
+.hadith-container h2{font-family:Georgia,serif;font-size:1.5rem;font-weight:400}
+.hadith-text{background:rgba(255,255,255,.045);border-left:2px solid var(--gold);border-radius:8px;padding:15px;margin:15px 0;line-height:1.75;overflow-wrap:anywhere}
+.hadith-meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--gold);font-size:.8rem;margin-top:8px}
+.hadith-container label{display:block;color:var(--muted);font-size:.79rem;margin:8px 0}
+.api-row{display:flex;gap:10px}
+input{width:100%;min-width:0;color:var(--cream);background:#0b251e;border:1px solid #536c5d;border-radius:9px;padding:12px}
+#get-hadith{flex-shrink:0;background:var(--gold);color:#142b22;border:0;border-radius:9px;padding:11px 18px;font-weight:700}
+#get-hadith:hover{background:#f8dba6}
+#get-hadith:disabled{opacity:.6;cursor:wait}
+a{color:var(--gold);text-underline-offset:3px}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+footer{text-align:center;line-height:1.7;padding-top:22px}
+@media(max-width:640px){.layout{width:calc(100% - 30px);padding-top:18px}.masthead{gap:8px}.welcome{font-size:1.2rem}.intro{padding:30px 0 22px}.date-grid{grid-template-columns:1fr;gap:12px}.date-card,.reflection-card,.hadith-container{padding:17px;border-radius:15px}.hijri-date{font-size:1.8rem}.reflection-card,.hadith-container{margin-top:12px}.api-row{flex-wrap:wrap}#get-hadith{width:100%}body::after{background:linear-gradient(0deg,rgba(5,22,20,.94),rgba(5,22,20,.63))}}

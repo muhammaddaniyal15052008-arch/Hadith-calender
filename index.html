@@ -1,50 +1,48 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Islamic Daily Calender</title>
+  <meta name="theme-color" content="#102b26">
+  <title>Daily Hadith Calendar</title>
   <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
-
 <body>
-  <div class="hero">
-    <div class="hadith-container">
-      <div class="wrapper">
-        <h2 id="hadith-heading">Hadith of the Day</h2>
-        <p id="hadith-display">Enter a key to load a Hadith.</p>
-        <p id="hadith-no"></p>
-        <p id="book-name"></p>
-        <label for="hadith-key">Hadith API key (local use)</label>
-        <input type="password" id="hadith-key" autocomplete="off" placeholder="Enter your own key">
-        <button id="get-hadith">
-          <!--Tab to edit-->
-          New Hadith
-        </button>
-      </div>
-    </div>
-    <div class="clock-container">
-       <div class="clock">
-         <span id="hrs">00</span>
-         <span>:</span>
-         <span id="min">00</span>
-         <span>:</span>
-         <span id="sec">00</span>  
-         <span id="am-pm"></span>
-         </div>
-    </div>
-    <div class="english-calender-container">
-        <div class="left">
-           <p id="date"></p>
-           <p id="day"></p>
-        </div>
-        <div class="right">
-           <p id="month"></p>
-           <p id="year"></p>
-        </div>
-    </div>
-  </div>
+  <main class="layout">
+    <header class="masthead">
+      <div class="brand"><svg aria-hidden="true" viewBox="0 0 32 32"><path fill="currentColor" d="M18 3a13 13 0 1 0 11 21A13 13 0 0 1 18 3Z"/><path fill="currentColor" d="m26 4 1.3 3.5 3.7.4-2.8 2.4.9 3.7-3.1-2-3.1 2 .9-3.7L21 7.9l3.7-.4Z"/></svg><div><span>DAILY HADITH</span><small>CALENDAR</small></div></div>
+      <span class="welcome" lang="ar" dir="rtl">السلام عليكم</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">A moment of peace, every day</p>
+      <h1>Begin with<br><em>gratitude.</em></h1>
+      <p class="subtitle">A quiet space for the date, remembrance and daily reflection.</p>
+    </section>
+    <section class="date-grid" aria-label="Today's dates">
+      <article class="glass date-card hijri-card">
+        <div class="card-heading"><span class="label">HIJRI CALENDAR</span><span class="date-tag">Islamic date</span></div>
+        <p class="hijri-date" id="hijri-date">Calculating…</p>
+        <p class="date-note" id="hijri-note">Calculated estimate · local moon-sighting may differ.</p>
+      </article>
+      <article class="glass date-card gregorian-card">
+        <div class="card-heading"><span class="label">GREGORIAN CALENDAR</span><span class="date-tag">Today</span></div>
+        <div class="gregorian-date"><span id="date"></span><div><strong id="month"></strong> <span id="year"></span><p id="day"></p></div></div>
+      </article>
+    </section>
+    <section class="glass reflection-card">
+      <p class="label"><span aria-hidden="true">✦</span> DAILY REFLECTION</p>
+      <blockquote id="reflection"></blockquote>
+      <div class="reflection-footer"><small>Original reflection · not a Qur'an or Hadith quotation</small><button id="new-reflection" type="button" class="text-button">Another reflection ↻</button></div>
+    </section>
+    <section class="glass hadith-container">
+      <div class="card-heading"><h2 id="hadith-heading">Discover a Hadith</h2><span class="date-tag">Urdu</span></div>
+      <div class="hadith-text"><p id="hadith-display" aria-live="polite" dir="auto">Enter your own key to load a Hadith from Hadith API.</p><div class="hadith-meta"><p id="book-name"></p><p id="hadith-no"></p></div></div>
+      <label for="hadith-key">Hadith API key (local use)</label>
+      <div class="api-row"><input type="password" id="hadith-key" autocomplete="off" placeholder="Enter your own key"><button id="get-hadith" type="button">New Hadith</button></div>
+      <p class="date-note">Your key is sent to Hadith API for lookup; it is never saved by this page. <a href="https://hadithapi.com/login" target="_blank" rel="noopener noreferrer">Get your key</a>.</p>
+    </section>
+    <footer><a id="image-source" href="https://commons.wikimedia.org/" target="_blank" rel="noopener noreferrer">Background: Islamic architecture</a><span> • </span><a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a><span> · Photo resized</span></footer>
+  </main>
 </body>
-<script src="script.js">script.js</script>
 </html>
