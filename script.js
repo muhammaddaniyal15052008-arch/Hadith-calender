@@ -57,7 +57,35 @@ function chooseDifferent(items, storageKey) {
 function showReflection() {
   document.getElementById('reflection').textContent = chooseDifferent(reflections, 'hadith-reflection');
 }
+// Curated source links only. We do not copy a translation, fetch scripture on
+// load, ask for a visitor's key, or promote original reflections as quotations.
+const readings = [
+  { topic: 'Good speech and hospitality', reference: 'Sahih al-Bukhari 6018', url: 'https://sunnah.com/bukhari:6018' },
+  { topic: 'The importance of intentions', reference: 'Sahih al-Bukhari 1', url: 'https://sunnah.com/bukhari:1' },
+  { topic: 'Helping others and seeking knowledge', reference: 'Sahih Muslim 2699a', url: 'https://sunnah.com/muslim:2699a' }
+];
+let readingDay = null;
+let readingIndex = 0;
+function renderReading() {
+  const reading = readings[readingIndex];
+  document.getElementById('reading-topic').textContent = reading.topic;
+  document.getElementById('reading-reference').textContent = reading.reference;
+  document.getElementById('reading-link').href = reading.url;
+}
+function updateReading(now) {
+  // Use the visitor's local calendar day, not the time zone of a UTC timestamp.
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  if (day === readingDay) return;
+  readingDay = day;
+  readingIndex = ((day % readings.length) + readings.length) % readings.length;
+  renderReading();
+}
+function nextReading() {
+  readingIndex = (readingIndex + 1) % readings.length;
+  renderReading();
+}
 function updateCalendar(now = new Date()) {
+  updateReading(now);
   document.getElementById('date').textContent = String(now.getDate()).padStart(2,'0');
   document.getElementById('day').textContent = now.toLocaleDateString('en', { weekday:'long' });
   document.getElementById('month').textContent = now.toLocaleDateString('en', { month:'long' });
@@ -82,6 +110,9 @@ function startCalendar() {
   imageSource.textContent = 'Background: ' + background.name;
   showReflection();
   document.getElementById('new-reflection').addEventListener('click', showReflection);
+  const nextReadingButton = document.getElementById('another-reading');
+  nextReadingButton.hidden = false;
+  nextReadingButton.addEventListener('click', nextReading);
   updateCalendar();
   setInterval(updateCalendar, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCalendar(); });

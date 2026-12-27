@@ -35,9 +35,22 @@
       <blockquote id="reflection"></blockquote>
       <div class="reflection-footer"><small>Original reflection · not a Qur'an or Hadith quotation</small><button id="new-reflection" type="button" class="text-button">Another reflection ↻</button></div>
     </section>
-    <section class="glass hadith-container">
-      <div class="card-heading"><h2 id="hadith-heading">Discover a Hadith</h2><span class="date-tag">Urdu</span></div>
-      <div class="hadith-text"><p id="hadith-display" aria-live="polite" dir="auto">Enter your own key to load a Hadith from Hadith API.</p><div class="hadith-meta"><p id="book-name"></p><p id="hadith-no"></p></div></div>
+    <section class="glass reading-card" aria-labelledby="reading-heading">
+      <div class="card-heading"><h2 id="reading-heading">Read a Hadith</h2><span class="date-tag">No API key needed</span></div>
+      <div class="reading-topic" aria-live="polite">
+        <p class="label">SELECTED READING</p>
+        <p id="reading-topic">Good speech and hospitality</p>
+        <p id="reading-reference" class="date-note">Sahih al-Bukhari 6018</p>
+      </div>
+      <div class="reading-actions">
+        <a id="reading-link" class="reading-link" href="https://sunnah.com/bukhari:6018" target="_blank" rel="noopener noreferrer">Read full Hadith on Sunnah.com <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-9 9"/><path d="M19 13v6H5V5h6"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
+        <button id="another-reading" type="button" class="text-button" hidden>Another reading ↻</button>
+      </div>
+      <p class="date-note">Read the full text on the source website. The topic above is a reading label, not a quotation. Internet connection required for the linked page.</p>
+    </section>
+    <section class="glass hadith-container" aria-labelledby="hadith-heading">
+      <div class="card-heading"><h2 id="hadith-heading">Optional Hadith API lookup</h2><span class="date-tag">Urdu</span></div>
+      <div class="hadith-text"><p id="hadith-display" aria-live="polite" dir="auto">If you have a personal Hadith API key, use it here to load another Hadith.</p><div class="hadith-meta"><p id="book-name"></p><p id="hadith-no"></p></div></div>
       <label for="hadith-key">Hadith API key (local use)</label>
       <div class="api-row"><input type="password" id="hadith-key" autocomplete="off" placeholder="Enter your own key"><button id="get-hadith" type="button">New Hadith</button></div>
       <p class="date-note">Your key is sent to Hadith API for lookup; it is never saved by this page. <a href="https://hadithapi.com/login" target="_blank" rel="noopener noreferrer">Get your key</a>.</p>

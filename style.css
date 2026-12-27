@@ -46,3 +46,17 @@ a{color:var(--gold);text-underline-offset:3px}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 footer{text-align:center;line-height:1.7;padding-top:22px}
 @media(max-width:640px){.layout{width:calc(100% - 30px);padding-top:18px}.masthead{gap:8px}.welcome{font-size:1.2rem}.intro{padding:30px 0 22px}.date-grid{grid-template-columns:1fr;gap:12px}.date-card,.reflection-card,.hadith-container{padding:17px;border-radius:15px}.hijri-date{font-size:1.8rem}.reflection-card,.hadith-container{margin-top:12px}.api-row{flex-wrap:wrap}#get-hadith{width:100%}body::after{background:linear-gradient(0deg,rgba(5,22,20,.94),rgba(5,22,20,.63))}}
+
+/* A separate reading path for guests, with the same quiet visual hierarchy. */
+.reading-card{margin-top:16px;padding:22px;background:linear-gradient(135deg,rgba(24,61,47,.97),rgba(10,31,27,.88));border-color:rgba(223,193,138,.46)}
+.reading-card h2{font-family:Georgia,serif;font-size:1.5rem;font-weight:400}
+.reading-topic{margin:17px 0 16px;border-left:2px solid var(--gold);padding-left:14px}
+#reading-topic{font-family:Georgia,serif;font-size:clamp(1.32rem,3vw,1.8rem);line-height:1.28;margin:7px 0}
+#reading-reference{color:var(--gold);font-size:.85rem;margin-top:4px}
+.reading-actions{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.reading-link{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#142b22;text-decoration:none;font-weight:750;font-size:.88rem;line-height:1.35;padding:13px 18px;border-radius:9px;max-width:100%;min-height:44px}
+.reading-link:hover{background:#f8dba6}
+.reading-actions .text-button{min-height:44px}
+.reading-actions .text-button[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:640px){.reading-card{margin-top:12px;padding:17px;border-radius:15px}.reading-actions{gap:5px}.reading-link{width:100%}.reading-actions .text-button{padding:6px 5px}}

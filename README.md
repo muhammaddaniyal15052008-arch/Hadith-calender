@@ -20,3 +20,6 @@ All background photographs are sourced from Wikimedia Commons under the [CC0 1.0
 - [Sultan Omar Ali Saifuddien Mosque at night; 2009](https://commons.wikimedia.org/wiki/File:Sultan_Omar_Ali_Saifuddien_Mosque_at_night;_2009.jpg)
 
 Built with HTML, CSS and JavaScript by Muhammad Daniyal.
+
+### Read a Hadith (no personal key)
+The separate selected-reading card rotates through three verified source references by the browser's local calendar day. “Another reading” lets a visitor browse the small collection. The button links to the exact collection and reference on Sunnah.com; the calendar does not copy translations, fetch the source on load, or require an API key for this reading path. The original reflection remains separate and is not attributed to scripture. An internet connection is needed to read the linked full text. The personal-key Urdu Hadith API lookup remains optional.
